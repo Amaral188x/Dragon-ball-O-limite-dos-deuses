@@ -693,7 +693,7 @@ public class Vegeta {
     }
 
     private void iniciarTransformacaoSsj() {
-        forca += 1;
+        forca += 2;
         vegetaVida = 200;
         dimensoesVegetaX = 200;
         dimensoesVegetaY = 200;
@@ -707,7 +707,7 @@ public class Vegeta {
 
     private void iniciarTransformacaoDeus() {
         vegetaVida = 300;
-        forca += 1;
+        forca += 2;
         especialDano += 20;
         velocidade += 2;
 
@@ -719,7 +719,7 @@ public class Vegeta {
 
     private void iniciarTransformacaoBlue() {
         vegetaVida = 400;
-        forca += 1;
+        forca += 2;
         especialDano += 10;
         dimensoesVegetaX = 200;
         dimensoesVegetaY = 200;
@@ -732,8 +732,8 @@ public class Vegeta {
 
     private void iniciarTransformacaoUltraEgo() {
         vegetaVida = 1000;
-        forca += 1;
-        especialDano += 10;
+        forca += 2;
+        especialDano += 200;
         dimensoesVegetaX = 200;
         dimensoesVegetaY = 200;
         velocidade += 2;
@@ -983,21 +983,26 @@ public class Vegeta {
             !goku.TransformandoInstintoIncompleto &&
             !goku.TransformandoUltraInstinto && !goku.TransformandoInstintoIncompleto){
 
-            if (posX < goku.posX + 90) {
-                posX += velocidade;
+            // O Vegeta para a 90px do Goku. O passo e limitado ao tamanho
+            // da zona morta, para ele nunca "pular" para o outro lado do
+            // alvo (isso fazia o sprite alternar entre frente e tras).
+            int alvoX = goku.posX + 90;
+            if (posX < alvoX) {
+                posX += Math.min(velocidade, alvoX - posX);
                 spriteAtual = tras;
-            } else if (posX > goku.posX + 100) {
-
-                posX -= velocidade;
+            } else if (posX > alvoX + 10) {
+                posX -= Math.min(velocidade, posX - (alvoX + 10));
                 spriteAtual = frente;
             }
 
 
+            // O mesmo para a altura: dentro da faixa de 55px ele nao se move.
+            int alvoY = goku.posY + 50;
             if (posY < goku.posY - 5) {
-                posY += velocidade;
+                posY += Math.min(velocidade, goku.posY - 5 - posY);
                 spriteAtual = cima;
-            } else if (posY > goku.posY + 50) {
-                posY -= velocidade;
+            } else if (posY > alvoY) {
+                posY -= Math.min(velocidade, posY - alvoY);
                 spriteAtual = cima;
             }
 
@@ -1110,29 +1115,29 @@ public class Vegeta {
 
         if (vegetaDeus) {
 
-            pontosEspecial += 6;
+            pontosEspecial += 12;
             frameA = 0;
             frameB = 1;
-            pontos += 1;
+            pontos += 3;
         } else if (vegetaSsj) {
 
             //dependem da lista carregada em iniciarTransformacaoSsj().
             pontosEspecial++;
             frameA = 8;
             frameB = 9;
-            pontos += 1;
-            pontosEspecial += 6;
+            pontos += 3;
+            pontosEspecial += 12;
         } else if(vegetaBlue || vegetaUltraEgo) {
             frameA = 0;
             frameB = 1;
-            pontos += 1;
-            pontosEspecial += 6;
+            pontos += 3;
+            pontosEspecial += 12;
 
         }else {
             // Base alterna entre frames simples.
             // Esses indicies dependem da lista carregada em carregarBase().
-            pontosEspecial += 6;
-            pontos += 1;
+            pontosEspecial += 12;
+            pontos += 3;
             frameA = 1;
             frameB = 2;
         }

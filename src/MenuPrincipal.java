@@ -52,7 +52,6 @@ public class MenuPrincipal extends JPanel implements KeyListener {
         }
     });
     timer.start();
-    timer.start();
 }
 
     @Override

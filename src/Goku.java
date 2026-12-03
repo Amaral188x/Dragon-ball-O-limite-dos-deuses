@@ -42,7 +42,7 @@ public class Goku {
     private Image frente;
     private Image tras;
     private Image cima;
-    private Image barraVida = load("bv.png");
+    private Image barraVida = load("bV.png");
 
     //GOKU SSJ MOVIMENTOS
     private Image ParadoSsj;
@@ -983,8 +983,8 @@ public class Goku {
             }
 
             if (NivelKi < NivelKiMaximo)
-                NivelKi++;
-                especialKi ++;
+                NivelKi+= 3;
+                especialKi +=2;
 
             if (NivelKi >= NivelKiMaximo && !Transformando) {
                 Transformando = true;
@@ -1003,8 +1003,8 @@ public class Goku {
             }
 
             if (NivelKiDeus < NivelKiMaximoDeus)
-                NivelKiDeus++;
-                especialKi++;
+                NivelKiDeus+=3;
+                especialKi+=2;
 
             if (NivelKiDeus >= NivelKiMaximoDeus && !TransformandoDeus) {
                 TransformandoDeus = true;
@@ -1023,8 +1023,8 @@ public class Goku {
             }
 
             if (NivelKiBlue < NivelKiMaximoBlue)
-                NivelKiBlue++;
-                especialKi++;
+                NivelKiBlue+=3;
+                especialKi+=2;
 
             if (NivelKiBlue >= NivelKiMaximoBlue && !TransformandoBlue) {
                 TransformandoBlue = true;
@@ -1043,8 +1043,8 @@ public class Goku {
             }
 
             if (NivelKiInstintoIncompleto < NivelKiMaximoInstintoIncompleto)
-                NivelKiInstintoIncompleto++;
-                especialKi++;
+                NivelKiInstintoIncompleto+=3;
+                especialKi+=2;
 
             if (NivelKiInstintoIncompleto >= NivelKiMaximoInstintoIncompleto
                     && !TransformandoInstintoIncompleto) {
@@ -1065,8 +1065,8 @@ public class Goku {
             }
 
             if (NivelKiUltraInstinto < NivelKiMaximoUltraInstinto)
-                NivelKiUltraInstinto++;
-                especialKi++;
+                NivelKiUltraInstinto+=3;
+                especialKi+=2;
 
             if (NivelKiUltraInstinto >= NivelKiMaximoUltraInstinto
                     && !TransformandoUltraInstinto) {
@@ -1272,8 +1272,8 @@ public class Goku {
 
     public void AtivarSsj() {
         SsjAtivo = true;
-        forcaAtaque += 1;
-        especialDano += 10; // Aumenta o dano do especial
+        forcaAtaque += 2;
+        especialDano += 15; // Aumenta o dano do especial
         spriteAtual = ParadoSsj;
         especialSprites = especialSpritesSsj;
     }
@@ -1288,8 +1288,8 @@ public class Goku {
     public void AtivarDeus() {
         DeusAtivo = true;
         SsjAtivo = false;
-        forcaAtaque += 1;
-        especialDano += 10; // Aumenta o dano do especial no Deus
+        forcaAtaque += 2;
+        especialDano += 15; // Aumenta o dano do especial no Deus
         spriteAtual = ParadoDeus;
         especialSprites = especialSpritesDeus;
     }
@@ -1298,8 +1298,8 @@ public class Goku {
         BlueAtivo = true;
         SsjAtivo = false;
         DeusAtivo = false;
-        forcaAtaque += 1;
-        especialDano += 10; // Aumenta o dano do especial no Blue
+        forcaAtaque += 2;
+        especialDano += 15; // Aumenta o dano do especial no Blue
         IndiceSeq = 0;
         IndiceFrame = 0;
         spriteAtual = ParadoBlue;
@@ -1313,8 +1313,8 @@ public class Goku {
         BlueAtivo = false;
         DeusAtivo = false;
         SsjAtivo = false;
-        forcaAtaque += 1;
-        especialDano += 10; // Aumenta o dano do especial no Instinto Incompleto
+        forcaAtaque += 2;
+        especialDano += 15; // Aumenta o dano do especial no Instinto Incompleto
 
         IndiceSeq = 0;
         IndiceFrame = 0;
@@ -1331,8 +1331,8 @@ public class Goku {
         BlueAtivo = false;
         DeusAtivo = false;
         SsjAtivo = false;
-        forcaAtaque += 1;
-        especialDano += 10; // Aumenta o dano do especial no Ultra Instinto
+        forcaAtaque += 2;
+        especialDano += 15; // Aumenta o dano do especial no Ultra Instinto
 
         IndiceSeq = 0;
         IndiceFrame = 0;
