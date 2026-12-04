@@ -1,5 +1,4 @@
 .agents/
 .vscode/
-lib/
+
 bin/
-*.jar
